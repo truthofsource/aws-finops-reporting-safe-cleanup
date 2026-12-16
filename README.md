@@ -12,7 +12,16 @@ A cost total can be accurate while still leaving owners unable to tell which res
 
 Cost Explorer → Regional inventory → Reconciliation → Cleanup review. The diagram follows the implementation and verification sequence.
 
-**Terraform source.** The [tag gate](terraform/tag-gate/main.tf) checks Project, Environment, Owner and ExpiresOn before a resource is accepted. Run `terraform init` in that folder. An empty `terraform plan` input should fail the tag check. Provide all four tags and a valid expiration date to exercise the passing path. This fixture uses the built-in Terraform provider and creates no AWS resources.
+**Terraform source.** The [tag check](terraform/tag-gate/main.tf) validates four inputs on a local Terraform fixture. It checks that the expiration date is a valid calendar date. A date in the past can still pass. Account-wide enforcement, cost reports and deletion approvals are separate controls.
+
+From the repository root, run these commands with Terraform 1.4 or later in Bash. Run the examples in a fresh checkout with no saved state or automatic variable files. The empty-tag plan should stop with the required-tag message. The populated plan should propose one local fixture. Neither plan contacts AWS.
+
+```bash
+terraform -chdir=terraform/tag-gate init -backend=false
+terraform -chdir=terraform/tag-gate plan -input=false -var='tags={}'
+terraform -chdir=terraform/tag-gate plan -input=false \
+  -var='tags={Project="orders",Environment="sandbox",Owner="platform",ExpiresOn="2099-12-31"}'
+```
 
 ## Tools Used and What They Do
 
