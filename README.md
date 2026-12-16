@@ -12,6 +12,8 @@ A cost total can be accurate while still leaving owners unable to tell which res
 
 Cost Explorer → Regional inventory → Reconciliation → Cleanup review. The diagram follows the implementation and verification sequence.
 
+**Terraform source.** The [tag gate](terraform/tag-gate/main.tf) checks Project, Environment, Owner and ExpiresOn before a resource is accepted. Run `terraform init` in that folder. An empty `terraform plan` input should fail the tag check. Provide all four tags and a valid expiration date to exercise the passing path. This fixture uses the built-in Terraform provider and creates no AWS resources.
+
 ## Tools Used and What They Do
 
 | Component | Responsibility |
