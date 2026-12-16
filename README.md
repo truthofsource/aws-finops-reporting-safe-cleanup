@@ -1,6 +1,6 @@
-# FinOps Reporting and Safe Cleanup
+# AWS Cost Optimization with FinOps Reporting and Cleanup Planning
 
-[![FinOps Reporting and Safe Cleanup](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![AWS Cost Optimization with FinOps Reporting and Cleanup Planning](docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 [View SVG](docs/diagrams/architecture.svg) · [Download PNG](docs/diagrams/architecture.png) · [Edit in draw.io](docs/diagrams/architecture.drawio)
 
