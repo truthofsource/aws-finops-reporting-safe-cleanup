@@ -20,7 +20,7 @@ From the repository root, run these commands with Terraform 1.4 or later in Bash
 terraform -chdir=terraform/tag-gate init -backend=false
 terraform -chdir=terraform/tag-gate plan -input=false -var='tags={}'
 terraform -chdir=terraform/tag-gate plan -input=false \
-  -var='tags={Project="orders",Environment="sandbox",Owner="platform",ExpiresOn="2099-12-31"}'
+  -var='tags={Project="finops-demo",Environment="sandbox",Owner="platform",ExpiresOn="2099-12-31"}'
 ```
 
 ## Tools Used and What They Do
